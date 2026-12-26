@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 3D Nonlinear Magnetic / Convection-Reaction Schrodinger Calderon — Full, Local Partial-Data, and Disjoint Opposite-Face Stability and Uniqueness
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of the inverse boundary value problem for 3D nonlinear magnetic / convection-reaction Schrodinger equations (-Delta u + sum_(k=1)^N (u^k <A_k(x), grad u> + q_(k+1)(x) u^(k+1)) = 0) on the cube Q_L in realizable weak H^1(Q_L) energy space, with zero gauge ambiguity (recovering all 3 components of A_k and q_(k+1) simultaneously) and zero divergence-free or boundary-vanishing restrictions: (1) global simultaneous uniqueness and sharp O((log(1/delta))^(-1)) H^(-1) stability for continuous bounded coefficients; (2) local partial-data (Gamma x Gamma, missing face x_0 = -L/2) simultaneous uniqueness and sharp O((log(1/delta))^(-1)) interior H^(-1) stability for continuous bounded coefficients; (3) disjoint opposite-face (F_+ x F_-, supp g cap supp h = empty) full-box simultaneous uniqueness, double-log O((log log(1/delta))^(-1/5)) convection stability (all 3 components), and triple-log O((log log log(1/delta))^(-1/5)) reaction stability for C^1 coefficients; and (4) a concrete non-vacuous nonzero-divergence (div A_1 = 1/2) disjoint-face witness.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  msc2020:
+  - 35R30
+  - 35J61
+  - 35J10
+sources:
+- title: Inverse problems for nonlinear magnetic Schrodinger equations on conformally transversally anisotropic manifolds
+  authors:
+  - Katsiaryna Krupchyk
+  - Gunther Uhlmann
+  type: paper
+  location: Analysis & PDE 16 (2023), no. 8, 1825-1868; doi:10.2140/apde.2023.16.1825; arXiv:2009.05089
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts higher-order linearization for nonlinear magnetic / convection-reaction Schrodinger inverse problems to 3D polynomial convection-reaction terms on the cube Q_L with realizable weak H^1 DtN maps, achieving full gauge-free simultaneous recovery and explicit logarithmic, double-logarithmic, and triple-logarithmic stability in global, local partial-data (Gamma x Gamma), and disjoint opposite-face (F_+ x F_-) geometries.
+- title: Partial data inverse problems for semilinear elliptic equations with gradient nonlinearities
+  authors:
+  - Katsiaryna Krupchyk
+  - Gunther Uhlmann
+  type: paper
+  location: Mathematical Research Letters 27 (2020), no. 6, 1801-1824; doi:10.4310/MRL.2020.v27.n6.a10; arXiv:1909.08122
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts higher-order linearization for gradient-nonlinear elliptic equations to explicit quantitative stability (single-log for full and local Gamma x Gamma data; double-log convection and triple-log reaction for disjoint opposite-face F_+ x F_- data) without CGOs or Runge approximation.
+completeness:
+  scope: complete
+  note: All 7 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: 'Formalized all 3 rungs of Track G: unconditional L^2 Dirichlet Green operator and Banach fixed-point small-data solver, derivative-polarized inclusion-exclusion, 4-configuration harmonic exponential Fourier recovery, local partial-data dual Cramer unfolding, and disjoint opposite-face 3-angle resonance with real-Laplace Bernstein moment inversion and tangential Poincare reconstruction.'
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Scope notes: formulated on the 3D cube Q_L = (-L/2, L/2)^3 for polynomial convection-reaction nonlinearities sum_(k=1)^N (u^k <A_k, grad u> + q_(k+1) u^(k+1)) using realizable weak H^1 Dirichlet-to-Neumann pairings on small-data solutions (|u| <= r); Rungs 1 and 2 require only Continuous bounded coefficients while Rung 3 (disjoint opposite faces F_+ x F_-) requires ContDiff R 1 with bounded fderiv.'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: NonlinearConvectionSchrodingerCalderon3DChallenge
+  statements:
+  - source: Global simultaneous inductive uniqueness of all 3 components A_k and q_(k+1)
+    lean: NonlinearConvectionSchrodingerCalderon3DChallenge.nonlinear_convection_schrodinger_uniqueness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges weak H^1 DtN pairings to NonlinearConvectionSchrodingerStability3D.nonlinear_convection_schrodinger_uniqueness_3D.
+  - source: Global sharp O((log(1/delta))^(-1)) H^(-1)(Q_L) stability for all 3 components A_k and q_(k+1)
+    lean: NonlinearConvectionSchrodingerCalderon3DChallenge.nonlinear_convection_schrodinger_log_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to NonlinearConvectionSchrodingerStability3D.nonlinear_convection_schrodinger_log_Hminus1_stability_3D.
+  - source: Local partial-data (Gamma x Gamma) simultaneous uniqueness missing face x_0 = -L/2
+    lean: NonlinearConvectionSchrodingerCalderon3DChallenge.partialData_nonlinear_convection_schrodinger_uniqueness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to PartialDataNonlinearConvectionStability3D.partialData_nonlinear_convection_schrodinger_uniqueness_3D.
+  - source: Local partial-data (Gamma x Gamma) sharp O((log(1/delta))^(-1)) interior H^(-1) stability on slabs x_0 >= -L/2 + eta
+    lean: NonlinearConvectionSchrodingerCalderon3DChallenge.partialData_nonlinear_convection_schrodinger_interior_log_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to PartialDataNonlinearConvectionStability3D.partialData_nonlinear_convection_schrodinger_interior_log_Hminus1_stability_3D.
+  - source: Disjoint opposite-face (F_+ x F_-) simultaneous full-box uniqueness for C^1 convection and reaction coefficients
+    lean: NonlinearConvectionSchrodingerCalderon3DChallenge.disjointFace_nonlinear_convection_schrodinger_uniqueness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to DisjointFaceNonlinearConvectionStability3D.disjointFace_nonlinear_convection_schrodinger_uniqueness_3D.
+  - source: Disjoint opposite-face (F_+ x F_-) double-log convection and triple-log reaction H^(-1) stability
+    lean: NonlinearConvectionSchrodingerCalderon3DChallenge.disjointFace_nonlinear_convection_schrodinger_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to DisjointFaceNonlinearConvectionStability3D.disjointFace_nonlinear_convection_schrodinger_stability_3D.
+  - source: Concrete non-vacuous nonzero-divergence (div A_1 = 1/2) disjoint opposite-face separation witness
+    lean: NonlinearConvectionSchrodingerCalderon3DChallenge.concrete_disjointFace_nonlinear_convection_schrodinger_witness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to DisjointFaceNonlinearConvectionStability3D.concrete_disjointFace_nonlinear_convection_schrodinger_stability_witness_3D.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

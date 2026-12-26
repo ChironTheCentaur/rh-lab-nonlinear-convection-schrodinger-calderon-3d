@@ -1,0 +1,20 @@
+{
+  "title": "3D Nonlinear Magnetic / Convection-Reaction Schrodinger Calderon: Full, Local Partial-Data, and Disjoint Opposite-Face Stability and Uniqueness (Lean 4.36.0)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.36.0 + Mathlib formalization of all 3 rungs of Track G for -Delta u + sum_(k=1)^N (u^k <A_k, grad u> + q_(k+1) u^(k+1)) = 0 on Q_L: global, local partial-data (Gamma x Gamma), and disjoint opposite-face (F_+ x F_-) simultaneous gauge-free uniqueness and single-/double-/triple-logarithmic stability.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Calderon problem",
+    "nonlinear magnetic Schrodinger",
+    "convection-reaction PDE",
+    "partial data",
+    "disjoint faces",
+    "inverse problems"
+  ]
+}
