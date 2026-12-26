@@ -18,6 +18,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 @[expose] public section
 
+noncomputable section
+
 open MeasureTheory Set Filter Topology
 open scoped RealInnerProductSpace BigOperators
 

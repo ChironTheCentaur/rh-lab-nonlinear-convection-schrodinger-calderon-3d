@@ -21,6 +21,8 @@ import MathlibExt.Analysis.Scattering.DisjointFaceNonlinearConvectionStability3D
 
 @[expose] public section
 
+noncomputable section
+
 open MeasureTheory Set Filter Topology
 open scoped RealInnerProductSpace BigOperators
 
@@ -503,7 +505,8 @@ private lemma weakConvSchrodSol_isSol {L M_A M_q : ℝ} (hL : 0 < L) (hMA : 0 �
             mul_le_mul_of_nonneg_left hfbd hCG.le
         _ = MathlibExt.Analysis.Scattering.NonlinearConvectionSchrodingerStability3D.harmLiftC1Norm hL g hg / 2 := by
             field_simp [hCG.ne']
-    have hrad_pos := MathlibExt.Analysis.Scattering.NonlinearConvectionSchrodingerStability3D.convSchrodRadius_pos hMA hMq N
+    have hrad_pos := MathlibExt.Analysis.Scattering.NonlinearConvectionSchrodingerStability3D.convSchrodRadius_pos
+      (L := L) hMA hMq N
     have htri := abs_add_le
       (MathlibExt.Analysis.Scattering.SemilinearCalderon3D.weakHarmLiftC L g x)
       (MathlibExt.Analysis.Scattering.NonlinearConvectionSchrodingerStability3D.greenC_L2 hL fStar x)
@@ -779,9 +782,11 @@ theorem concrete_disjointFace_nonlinear_convection_schrodinger_witness_3d :
   obtain ⟨hA_cd, hA_b, hdA_b, hB_cd, hB_b, _, hq_cd, hq_b, hdq_b, hp_cd, hp_b, _,
     hdiv, _, hne, g, hg, hvg, hsm, h, hh, hvh, hdtne⟩ :=
     MathlibExt.Analysis.Scattering.DisjointFaceNonlinearConvectionStability3D.concrete_disjointFace_nonlinear_convection_schrodinger_stability_witness_3D
-  obtain ⟨hs1, hb1, hd1⟩ := weakConvSchrodSol_isSol (L := L) zero_lt_one (by norm_num : (0 : ℝ) ≤ M_A) zero_le_one N
+  obtain ⟨hs1, hb1, hd1⟩ := weakConvSchrodSol_isSol (L := L) (A := A) (q := q)
+    zero_lt_one (by norm_num : (0 : ℝ) ≤ M_A) zero_le_one N
     (fun j hj => (hA_cd j hj).continuous) hA_b (fun j hj => (hq_cd j hj).continuous) hq_b hg hsm
-  obtain ⟨hs2, hb2, hd2⟩ := weakConvSchrodSol_isSol (L := L) zero_lt_one (by norm_num : (0 : ℝ) ≤ M_A) zero_le_one N
+  obtain ⟨hs2, hb2, hd2⟩ := weakConvSchrodSol_isSol (L := L) (A := B) (q := p)
+    zero_lt_one (by norm_num : (0 : ℝ) ≤ M_A) zero_le_one N
     (fun j hj => (hB_cd j hj).continuous) hB_b (fun j hj => (hp_cd j hj).continuous) hp_b hg hsm
   refine ⟨fun j hj => ⟨hA_cd j hj, hA_b j hj, hdA_b j hj⟩,
     fun j hj => ⟨hq_cd j hj, hq_b j hj, hdq_b j hj⟩,
@@ -790,7 +795,7 @@ theorem concrete_disjointFace_nonlinear_convection_schrodinger_witness_3d :
     g, h, _, _, _, _,
     (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.embH1 L zero_lt_one h (hh.of_le (by norm_num))).1,
     mul_pos two_pos (MathlibExt.Analysis.Scattering.NonlinearConvectionSchrodingerStability3D.convSchrodRadius_pos
-      (by norm_num : (0 : ℝ) ≤ M_A) zero_le_one N),
+      (L := L) (by norm_num : (0 : ℝ) ≤ M_A) zero_le_one N),
     hg, hh, hvg, hvh, isH1Jet_embH1 zero_lt_one (hh.of_le (by norm_num)),
     hs1, hb1, hs2, hb2, ?_⟩
   rw [hd1, hd2]
